@@ -1,0 +1,61 @@
+local textureId = "rbxassetid://16426720781"
+local soundId = "rbxassetid://93058120605256"
+local decalID = "rbxassetid://16426720781"
+
+
+local function setSkybox()
+    local sky = Instance.new("Sky", game.Lighting)
+    sky.SkyboxBk = textureId
+    sky.SkyboxDn = textureId
+    sky.SkyboxFt = textureId
+    sky.SkyboxLf = textureId
+    sky.SkyboxRt = textureId
+    sky.SkyboxUp = textureId
+end
+setSkybox()
+
+
+local function playAudio()
+    local sound = Instance.new("Sound", workspace)
+    sound.SoundId = soundId
+    sound.PlaybackSpeed = 0.045
+    sound.Volume = 5
+    sound.Looped = true
+    sound:Play()
+end
+playAudio()
+
+
+local decalID = 16426720781
+
+local function replaceDecals(root)
+    for _, obj in pairs(root:GetChildren()) do
+        if obj:IsA("BasePart") then
+            -- Remove existing decals
+            for _, d in pairs(obj:GetChildren()) do
+                if d:IsA("Decal") then
+                    d:Destroy()
+                end
+            end
+
+            -- Apply new decals to all six faces
+            local faces = {"Front","Back","Left","Right","Top","Bottom"}
+            for _, face in ipairs(faces) do
+                local decal = Instance.new("Decal")
+                decal.Face = Enum.NormalId[face]
+                decal.Texture = "rbxassetid://"..decalID
+                decal.Parent = obj
+            end
+
+            -- Reset material and transparency
+            obj.Material = Enum.Material.Plastic
+            obj.Transparency = 0
+        end
+
+        -- Recurse into children
+        replaceDecals(obj)
+    end
+end
+
+-- Run decal replacement once when second song starts
+replaceDecals(Workspace)
